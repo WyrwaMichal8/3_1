@@ -1,35 +1,69 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="pl">
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>repl.it</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kraj wg stolicy</title>
+  <style>
+    body {
+      font-family: system-ui;
+      padding: 18px;
+      max-width: 640px;
+      margin: auto
+    }
+
+    input,
+    button {
+      font-size: 16px;
+      padding: 6px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left
+    }
+
+    th {
+      background: #f3f3f3
+    }
+
+    #msg {
+      margin-top: 8px;
+      color: #555
+    }
+  </style>
 </head>
 
 <body>
-  <div>
-    <button id="example">example</button>
-    <button id="cw1">cw1</button>
-    <button id="cw2">cw2</button>
-    <button id="cw3">cw3</button>
-    <select id="choose" name="choose">
-      <option value="">Wybierz</option>
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-      <option value="4">4</option>
-      <option value="5">5</option>
-      <option value="6">6</option>
-      <option value="7">7</option>
-      <option value="8">8</option>
-      <option value="9">9</option>
-      <option value="10">10</option>
-    </select>
-  </div>
-  <div id="answer">
-  </div>
+  <label>
+    Stolica:
+    <input id="cap" placeholder="np. Warsaw">
+  </label>
+  <button id="go">Szukaj</button>
+  <div id="msg" aria-live="polite"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Capital</th>
+        <th>Population</th>
+        <th>Region</th>
+        <th>Subregion</th>
+      </tr>
+    </thead>
+    <tbody id="out"></tbody>
+  </table>
+
   <script src="script.js"></script>
 </body>
 
