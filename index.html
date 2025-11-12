@@ -4,18 +4,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kraj wg stolicy</title>
+  <title>Kraj wg stolicy — student</title>
   <style>
     body {
-      font-family: system-ui;
-      padding: 18px;
-      max-width: 640px;
-      margin: auto
+      font-family: system-ui, Segoe UI, Arial;
+      margin: 24px;
+      max-width: 720px
     }
 
+    label,
     input,
     button {
-      font-size: 16px;
+      font-size: 15px
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    input {
+      flex: 1;
       padding: 6px
     }
 
@@ -27,34 +38,38 @@
 
     th,
     td {
-      border: 1px solid #ddd;
       padding: 6px;
+      border: 1px solid #ddd;
       text-align: left
     }
 
     th {
-      background: #f3f3f3
+      background: #f7f7f7
     }
 
     #msg {
       margin-top: 8px;
-      color: #555
+      color: #333
     }
   </style>
 </head>
 
 <body>
-  <label>
-    Stolica:
-    <input id="cap" placeholder="np. Warsaw">
-  </label>
-  <button id="go">Szukaj</button>
+  <h1>Wyszukaj kraj po stolicy</h1>
+
+  <form id="searchForm">
+    <label for="capital">Stolica:</label>
+    <input id="capital" name="capital" placeholder="np. Warsaw" autocomplete="off">
+    <button type="submit">Szukaj</button>
+    <button type="button" id="clear">Wyczyść</button>
+  </form>
+
   <div id="msg" aria-live="polite"></div>
 
-  <table>
+  <table aria-live="polite">
     <thead>
       <tr>
-        <th>Namee</th>
+        <th>Name</th>
         <th>Capital</th>
         <th>Population</th>
         <th>Region</th>
